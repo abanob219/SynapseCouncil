@@ -7,6 +7,6 @@ native: native.cpp
 demo: all
 	python3 council.py
 test: all
-	python3 -m unittest -v test_council
+	python3 -m unittest -v test_council test_cycle
 clean:
 	rm -f native report.json report.html

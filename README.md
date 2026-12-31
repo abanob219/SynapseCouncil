@@ -75,3 +75,13 @@ There is no automatic browsing, downloading, executing upstream code, external t
 - `report.html`, `report.json`: reproducible example report.
 
 Educational AI-assisted prototype. Free to run.
+
+## Bounded background research cycles
+
+Run the local scheduler on your own machine to automatically check the approved corpus for updates every hour, with a maximum of 24 cycles:
+
+```sh
+python3 cycle.py --corpus corpus.json --state research-state --cycles 24 --interval 3600
+```
+
+On startup it evaluates a new corpus snapshot, stores the model weights and a versioned report, and skips any already-processed snapshot. On each change, it rejects reused validation or holdout queries and evaluates a candidate against the previous approved ranking policy on the new validation set. It only promotes improvements passing the same per-domain and abstention checks. State is atomically checkpointed locally. For a new experiment use genuinely new questions, not cosmetic paraphrases of old ones; the duplicate check only detects exact normalized text. The scheduler does not crawl the web, modify code, start new processes, or deploy anything. It must be started by the owner, on a running machine; Ctrl+C stops it. The interval and number of cycles are bounded. Only run one scheduler per state directory.
