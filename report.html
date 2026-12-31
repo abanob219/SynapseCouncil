@@ -1,0 +1,206 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>SynapseCouncil</title><style>body{font:16px system-ui;background:#101927;color:#edf6ff;max-width:1200px;margin:auto;padding:32px}label{color:#78e1be;font-size:12px;text-transform:uppercase;letter-spacing:.1em}h1{font-size:52px;margin:12px 0}section{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:24px 0}article{background:#192639;border:1px solid #32475a;border-radius:14px;padding:18px;overflow:hidden}pre{white-space:pre-wrap;font-size:12px}p{color:#bacbdb}h3{margin:8px 0}h2{font-size:34px;margin:10px 0}summary{cursor:pointer}</style></head><body><label>Offline cooperative ML lab</label><h1>SynapseCouncil</h1><p>20 specialized agents · Selection: Perceptron · Reviewed source cards, not live web learning</p><section><article><label>TRAIN · MRR</label><h2>1.000</h2><p>Baseline 1.000 · n=10</p></article><article><label>VALIDATION · MRR</label><h2>1.000</h2><p>Baseline 0.950 · n=10</p></article><article><label>TEST · MRR</label><h2>0.950</h2><p>Baseline 0.950 · n=10</p></article></section><h2>Agent message trace</h2><section><article><label>01 · Load reviewed learning cards</label><h3>Librarian</h3><p>Root input</p><details><summary>Inspect result</summary><pre>&quot;10 approved offline cards&quot;</pre></details></article><article><label>02 · Validate source metadata</label><h3>Provenance</h3><p>Librarian</p><details><summary>Inspect result</summary><pre>&quot;ec1986fe8900036325fc11406bf8fbbadbeb6e47382747dc1a459835535eb603&quot;</pre></details></article><article><label>03 · Separate train, validation and test queries</label><h3>Partitioner</h3><p>Provenance</p><details><summary>Inspect result</summary><pre>&quot;10 distinct queries in each of 3 splits&quot;</pre></details></article><article><label>04 · Term-frequency relevance</label><h3>Lexical</h3><p>Partitioner</p><details><summary>Inspect result</summary><pre>{
+  &quot;mrr&quot;: 1.0,
+  &quot;top1&quot;: 1.0,
+  &quot;n&quot;: 10
+}</pre></details></article><article><label>05 · Title token relevance</label><h3>Title</h3><p>Partitioner</p><details><summary>Inspect result</summary><pre>{
+  &quot;mrr&quot;: 0.5967857142857143,
+  &quot;top1&quot;: 0.5,
+  &quot;n&quot;: 10
+}</pre></details></article><article><label>06 · Character trigram similarity</label><h3>Character</h3><p>Partitioner</p><details><summary>Inspect result</summary><pre>{
+  &quot;mrr&quot;: 1.0,
+  &quot;top1&quot;: 1.0,
+  &quot;n&quot;: 10
+}</pre></details></article><article><label>07 · Curated keyword relevance</label><h3>Keyword</h3><p>Partitioner</p><details><summary>Inspect result</summary><pre>{
+  &quot;mrr&quot;: 1.0,
+  &quot;top1&quot;: 1.0,
+  &quot;n&quot;: 10
+}</pre></details></article><article><label>08 · Length-normalized probabilistic relevance</label><h3>BM25</h3><p>Partitioner</p><details><summary>Inspect result</summary><pre>{
+  &quot;mrr&quot;: 1.0,
+  &quot;top1&quot;: 1.0,
+  &quot;n&quot;: 10
+}</pre></details></article><article><label>09 · Coordinate-search learner</label><h3>Coordinate</h3><p>Lexical, Title, Character, Keyword, BM25</p><details><summary>Inspect result</summary><pre>{
+  &quot;weights&quot;: [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  &quot;train&quot;: {
+    &quot;mrr&quot;: 1.0,
+    &quot;top1&quot;: 1.0,
+    &quot;n&quot;: 10
+  }
+}</pre></details></article><article><label>10 · Seeded simplex-search learner</label><h3>RandomSearch</h3><p>Lexical, Title, Character, Keyword, BM25</p><details><summary>Inspect result</summary><pre>{
+  &quot;weights&quot;: [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  &quot;train&quot;: {
+    &quot;mrr&quot;: 1.0,
+    &quot;top1&quot;: 1.0,
+    &quot;n&quot;: 10
+  }
+}</pre></details></article><article><label>11 · Pairwise ranking learner</label><h3>Perceptron</h3><p>Lexical, Title, Character, Keyword, BM25</p><details><summary>Inspect result</summary><pre>{
+  &quot;weights&quot;: [
+    0.2,
+    0.2,
+    0.2,
+    0.2,
+    0.2
+  ],
+  &quot;train&quot;: {
+    &quot;mrr&quot;: 1.0,
+    &quot;top1&quot;: 1.0,
+    &quot;n&quot;: 10
+  }
+}</pre></details></article><article><label>12 · Exponentiated expert-weight learner</label><h3>ExpertMix</h3><p>Lexical, Title, Character, Keyword, BM25</p><details><summary>Inspect result</summary><pre>{
+  &quot;weights&quot;: [
+    0.23813394497077875,
+    0.04746422011688515,
+    0.23813394497077875,
+    0.23813394497077875,
+    0.23813394497077875
+  ],
+  &quot;train&quot;: {
+    &quot;mrr&quot;: 1.0,
+    &quot;top1&quot;: 1.0,
+    &quot;n&quot;: 10
+  }
+}</pre></details></article><article><label>13 · Blend peer proposals</label><h3>PeerBlend</h3><p>Coordinate, RandomSearch, Perceptron, ExpertMix</p><details><summary>Inspect result</summary><pre>{
+  &quot;weights&quot;: [
+    0.6095334862426947,
+    0.06186605502922129,
+    0.10953348624269468,
+    0.10953348624269468,
+    0.10953348624269468
+  ],
+  &quot;train&quot;: {
+    &quot;mrr&quot;: 1.0,
+    &quot;top1&quot;: 1.0,
+    &quot;n&quot;: 10
+  }
+}</pre></details></article><article><label>14 · Engineering validation</label><h3>EngineeringReview</h3><p>Coordinate, RandomSearch, Perceptron, ExpertMix, PeerBlend</p><details><summary>Inspect result</summary><pre>{
+  &quot;Baseline&quot;: {
+    &quot;mrr&quot;: 1.0,
+    &quot;top1&quot;: 1.0,
+    &quot;n&quot;: 4
+  },
+  &quot;Coordinate&quot;: {
+    &quot;mrr&quot;: 1.0,
+    &quot;top1&quot;: 1.0,
+    &quot;n&quot;: 4
+  },
+  &quot;RandomSearch&quot;: {
+    &quot;mrr&quot;: 1.0,
+    &quot;top1&quot;: 1.0,
+    &quot;n&quot;: 4
+  },
+  &quot;Perceptron&quot;: {
+    &quot;mrr&quot;: 1.0,
+    &quot;top1&quot;: 1.0,
+    &quot;n&quot;: 4
+  },
+  &quot;ExpertMix&quot;: {
+    &quot;mrr&quot;: 1.0,
+    &quot;top1&quot;: 1.0,
+    &quot;n&quot;: 4
+  },
+  &quot;PeerBlend&quot;: {
+    &quot;mrr&quot;: 1.0,
+    &quot;top1&quot;: 1.0,
+    &quot;n&quot;: 4
+  }
+}</pre></details></article><article><label>15 · Numerical-array validation</label><h3>ArrayReview</h3><p>Coordinate, RandomSearch, Perceptron, ExpertMix, PeerBlend</p><details><summary>Inspect result</summary><pre>{
+  &quot;Baseline&quot;: {
+    &quot;mrr&quot;: 0.8333333333333334,
+    &quot;top1&quot;: 0.6666666666666666,
+    &quot;n&quot;: 3
+  },
+  &quot;Coordinate&quot;: {
+    &quot;mrr&quot;: 0.8333333333333334,
+    &quot;top1&quot;: 0.6666666666666666,
+    &quot;n&quot;: 3
+  },
+  &quot;RandomSearch&quot;: {
+    &quot;mrr&quot;: 0.8333333333333334,
+    &quot;top1&quot;: 0.6666666666666666,
+    &quot;n&quot;: 3
+  },
+  &quot;Perceptron&quot;: {
+    &quot;mrr&quot;: 1.0,
+    &quot;top1&quot;: 1.0,
+    &quot;n&quot;: 3
+  },
+  &quot;ExpertMix&quot;: {
+    &quot;mrr&quot;: 1.0,
+    &quot;top1&quot;: 1.0,
+    &quot;n&quot;: 3
+  },
+  &quot;PeerBlend&quot;: {
+    &quot;mrr&quot;: 1.0,
+    &quot;top1&quot;: 1.0,
+    &quot;n&quot;: 3
+  }
+}</pre></details></article><article><label>16 · ML validation</label><h3>ModelReview</h3><p>Coordinate, RandomSearch, Perceptron, ExpertMix, PeerBlend</p><details><summary>Inspect result</summary><pre>{
+  &quot;Baseline&quot;: {
+    &quot;mrr&quot;: 1.0,
+    &quot;top1&quot;: 1.0,
+    &quot;n&quot;: 3
+  },
+  &quot;Coordinate&quot;: {
+    &quot;mrr&quot;: 1.0,
+    &quot;top1&quot;: 1.0,
+    &quot;n&quot;: 3
+  },
+  &quot;RandomSearch&quot;: {
+    &quot;mrr&quot;: 1.0,
+    &quot;top1&quot;: 1.0,
+    &quot;n&quot;: 3
+  },
+  &quot;Perceptron&quot;: {
+    &quot;mrr&quot;: 1.0,
+    &quot;top1&quot;: 1.0,
+    &quot;n&quot;: 3
+  },
+  &quot;ExpertMix&quot;: {
+    &quot;mrr&quot;: 1.0,
+    &quot;top1&quot;: 1.0,
+    &quot;n&quot;: 3
+  },
+  &quot;PeerBlend&quot;: {
+    &quot;mrr&quot;: 1.0,
+    &quot;top1&quot;: 1.0,
+    &quot;n&quot;: 3
+  }
+}</pre></details></article><article><label>17 · Unknown-question abstention</label><h3>RobustnessReview</h3><p>Coordinate, RandomSearch, Perceptron, ExpertMix, PeerBlend</p><details><summary>Inspect result</summary><pre>{
+  &quot;Baseline&quot;: true,
+  &quot;Coordinate&quot;: true,
+  &quot;RandomSearch&quot;: true,
+  &quot;Perceptron&quot;: true,
+  &quot;ExpertMix&quot;: true,
+  &quot;PeerBlend&quot;: true
+}</pre></details></article><article><label>18 · Choose best validated candidate</label><h3>Selector</h3><p>EngineeringReview, ArrayReview, ModelReview, RobustnessReview</p><details><summary>Inspect result</summary><pre>{
+  &quot;eligible&quot;: [
+    &quot;Perceptron&quot;,
+    &quot;ExpertMix&quot;,
+    &quot;PeerBlend&quot;
+  ],
+  &quot;selected&quot;: &quot;Perceptron&quot;
+}</pre></details></article><article><label>19 · Reject regressions</label><h3>Gatekeeper</h3><p>Selector</p><details><summary>Inspect result</summary><pre>{
+  &quot;decision&quot;: &quot;promoted&quot;,
+  &quot;weights&quot;: [
+    0.2,
+    0.2,
+    0.2,
+    0.2,
+    0.2
+  ]
+}</pre></details></article><article><label>20 · Evaluate held-out queries and render audit</label><h3>Reporter</h3><p>Gatekeeper</p><details><summary>Inspect result</summary><pre>{
+  &quot;mrr&quot;: 0.95,
+  &quot;top1&quot;: 0.9,
+  &quot;n&quot;: 10
+}</pre></details></article></section><p>Held-out examples are authored fixtures, not a real-world benchmark. Improvement is optional and gated.</p></body></html>

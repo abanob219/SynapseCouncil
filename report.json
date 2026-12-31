@@ -1,0 +1,515 @@
+{
+  "agent_count": 20,
+  "corpus_sha256": "ec1986fe8900036325fc11406bf8fbbadbeb6e47382747dc1a459835535eb603",
+  "selected": "Perceptron",
+  "weights": [
+    0.2,
+    0.2,
+    0.2,
+    0.2,
+    0.2
+  ],
+  "baseline": {
+    "train": {
+      "mrr": 1.0,
+      "top1": 1.0,
+      "n": 10
+    },
+    "validation": {
+      "mrr": 0.95,
+      "top1": 0.9,
+      "n": 10
+    },
+    "test": {
+      "mrr": 0.95,
+      "top1": 0.9,
+      "n": 10
+    }
+  },
+  "selected_metrics": {
+    "train": {
+      "mrr": 1.0,
+      "top1": 1.0,
+      "n": 10
+    },
+    "validation": {
+      "mrr": 1.0,
+      "top1": 1.0,
+      "n": 10
+    },
+    "test": {
+      "mrr": 0.95,
+      "top1": 0.9,
+      "n": 10
+    }
+  },
+  "candidates": {
+    "Baseline": {
+      "weights": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "validation": {
+        "mrr": 0.95,
+        "top1": 0.9,
+        "n": 10
+      }
+    },
+    "Coordinate": {
+      "weights": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "validation": {
+        "mrr": 0.95,
+        "top1": 0.9,
+        "n": 10
+      }
+    },
+    "RandomSearch": {
+      "weights": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "validation": {
+        "mrr": 0.95,
+        "top1": 0.9,
+        "n": 10
+      }
+    },
+    "Perceptron": {
+      "weights": [
+        0.2,
+        0.2,
+        0.2,
+        0.2,
+        0.2
+      ],
+      "validation": {
+        "mrr": 1.0,
+        "top1": 1.0,
+        "n": 10
+      }
+    },
+    "ExpertMix": {
+      "weights": [
+        0.23813394497077875,
+        0.04746422011688515,
+        0.23813394497077875,
+        0.23813394497077875,
+        0.23813394497077875
+      ],
+      "validation": {
+        "mrr": 1.0,
+        "top1": 1.0,
+        "n": 10
+      }
+    },
+    "PeerBlend": {
+      "weights": [
+        0.6095334862426947,
+        0.06186605502922129,
+        0.10953348624269468,
+        0.10953348624269468,
+        0.10953348624269468
+      ],
+      "validation": {
+        "mrr": 1.0,
+        "top1": 1.0,
+        "n": 10
+      }
+    }
+  },
+  "trace": [
+    {
+      "agent": "Librarian",
+      "detail": "10 approved offline cards",
+      "from": []
+    },
+    {
+      "agent": "Provenance",
+      "detail": "ec1986fe8900036325fc11406bf8fbbadbeb6e47382747dc1a459835535eb603",
+      "from": [
+        "Librarian"
+      ]
+    },
+    {
+      "agent": "Partitioner",
+      "detail": "10 distinct queries in each of 3 splits",
+      "from": [
+        "Provenance"
+      ]
+    },
+    {
+      "agent": "Lexical",
+      "detail": {
+        "mrr": 1.0,
+        "top1": 1.0,
+        "n": 10
+      },
+      "from": [
+        "Partitioner"
+      ]
+    },
+    {
+      "agent": "Title",
+      "detail": {
+        "mrr": 0.5967857142857143,
+        "top1": 0.5,
+        "n": 10
+      },
+      "from": [
+        "Partitioner"
+      ]
+    },
+    {
+      "agent": "Character",
+      "detail": {
+        "mrr": 1.0,
+        "top1": 1.0,
+        "n": 10
+      },
+      "from": [
+        "Partitioner"
+      ]
+    },
+    {
+      "agent": "Keyword",
+      "detail": {
+        "mrr": 1.0,
+        "top1": 1.0,
+        "n": 10
+      },
+      "from": [
+        "Partitioner"
+      ]
+    },
+    {
+      "agent": "BM25",
+      "detail": {
+        "mrr": 1.0,
+        "top1": 1.0,
+        "n": 10
+      },
+      "from": [
+        "Partitioner"
+      ]
+    },
+    {
+      "agent": "Coordinate",
+      "detail": {
+        "weights": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "train": {
+          "mrr": 1.0,
+          "top1": 1.0,
+          "n": 10
+        }
+      },
+      "from": [
+        "Lexical",
+        "Title",
+        "Character",
+        "Keyword",
+        "BM25"
+      ]
+    },
+    {
+      "agent": "RandomSearch",
+      "detail": {
+        "weights": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "train": {
+          "mrr": 1.0,
+          "top1": 1.0,
+          "n": 10
+        }
+      },
+      "from": [
+        "Lexical",
+        "Title",
+        "Character",
+        "Keyword",
+        "BM25"
+      ]
+    },
+    {
+      "agent": "Perceptron",
+      "detail": {
+        "weights": [
+          0.2,
+          0.2,
+          0.2,
+          0.2,
+          0.2
+        ],
+        "train": {
+          "mrr": 1.0,
+          "top1": 1.0,
+          "n": 10
+        }
+      },
+      "from": [
+        "Lexical",
+        "Title",
+        "Character",
+        "Keyword",
+        "BM25"
+      ]
+    },
+    {
+      "agent": "ExpertMix",
+      "detail": {
+        "weights": [
+          0.23813394497077875,
+          0.04746422011688515,
+          0.23813394497077875,
+          0.23813394497077875,
+          0.23813394497077875
+        ],
+        "train": {
+          "mrr": 1.0,
+          "top1": 1.0,
+          "n": 10
+        }
+      },
+      "from": [
+        "Lexical",
+        "Title",
+        "Character",
+        "Keyword",
+        "BM25"
+      ]
+    },
+    {
+      "agent": "PeerBlend",
+      "detail": {
+        "weights": [
+          0.6095334862426947,
+          0.06186605502922129,
+          0.10953348624269468,
+          0.10953348624269468,
+          0.10953348624269468
+        ],
+        "train": {
+          "mrr": 1.0,
+          "top1": 1.0,
+          "n": 10
+        }
+      },
+      "from": [
+        "Coordinate",
+        "RandomSearch",
+        "Perceptron",
+        "ExpertMix"
+      ]
+    },
+    {
+      "agent": "EngineeringReview",
+      "detail": {
+        "Baseline": {
+          "mrr": 1.0,
+          "top1": 1.0,
+          "n": 4
+        },
+        "Coordinate": {
+          "mrr": 1.0,
+          "top1": 1.0,
+          "n": 4
+        },
+        "RandomSearch": {
+          "mrr": 1.0,
+          "top1": 1.0,
+          "n": 4
+        },
+        "Perceptron": {
+          "mrr": 1.0,
+          "top1": 1.0,
+          "n": 4
+        },
+        "ExpertMix": {
+          "mrr": 1.0,
+          "top1": 1.0,
+          "n": 4
+        },
+        "PeerBlend": {
+          "mrr": 1.0,
+          "top1": 1.0,
+          "n": 4
+        }
+      },
+      "from": [
+        "Coordinate",
+        "RandomSearch",
+        "Perceptron",
+        "ExpertMix",
+        "PeerBlend"
+      ]
+    },
+    {
+      "agent": "ArrayReview",
+      "detail": {
+        "Baseline": {
+          "mrr": 0.8333333333333334,
+          "top1": 0.6666666666666666,
+          "n": 3
+        },
+        "Coordinate": {
+          "mrr": 0.8333333333333334,
+          "top1": 0.6666666666666666,
+          "n": 3
+        },
+        "RandomSearch": {
+          "mrr": 0.8333333333333334,
+          "top1": 0.6666666666666666,
+          "n": 3
+        },
+        "Perceptron": {
+          "mrr": 1.0,
+          "top1": 1.0,
+          "n": 3
+        },
+        "ExpertMix": {
+          "mrr": 1.0,
+          "top1": 1.0,
+          "n": 3
+        },
+        "PeerBlend": {
+          "mrr": 1.0,
+          "top1": 1.0,
+          "n": 3
+        }
+      },
+      "from": [
+        "Coordinate",
+        "RandomSearch",
+        "Perceptron",
+        "ExpertMix",
+        "PeerBlend"
+      ]
+    },
+    {
+      "agent": "ModelReview",
+      "detail": {
+        "Baseline": {
+          "mrr": 1.0,
+          "top1": 1.0,
+          "n": 3
+        },
+        "Coordinate": {
+          "mrr": 1.0,
+          "top1": 1.0,
+          "n": 3
+        },
+        "RandomSearch": {
+          "mrr": 1.0,
+          "top1": 1.0,
+          "n": 3
+        },
+        "Perceptron": {
+          "mrr": 1.0,
+          "top1": 1.0,
+          "n": 3
+        },
+        "ExpertMix": {
+          "mrr": 1.0,
+          "top1": 1.0,
+          "n": 3
+        },
+        "PeerBlend": {
+          "mrr": 1.0,
+          "top1": 1.0,
+          "n": 3
+        }
+      },
+      "from": [
+        "Coordinate",
+        "RandomSearch",
+        "Perceptron",
+        "ExpertMix",
+        "PeerBlend"
+      ]
+    },
+    {
+      "agent": "RobustnessReview",
+      "detail": {
+        "Baseline": true,
+        "Coordinate": true,
+        "RandomSearch": true,
+        "Perceptron": true,
+        "ExpertMix": true,
+        "PeerBlend": true
+      },
+      "from": [
+        "Coordinate",
+        "RandomSearch",
+        "Perceptron",
+        "ExpertMix",
+        "PeerBlend"
+      ]
+    },
+    {
+      "agent": "Selector",
+      "detail": {
+        "eligible": [
+          "Perceptron",
+          "ExpertMix",
+          "PeerBlend"
+        ],
+        "selected": "Perceptron"
+      },
+      "from": [
+        "EngineeringReview",
+        "ArrayReview",
+        "ModelReview",
+        "RobustnessReview"
+      ]
+    },
+    {
+      "agent": "Gatekeeper",
+      "detail": {
+        "decision": "promoted",
+        "weights": [
+          0.2,
+          0.2,
+          0.2,
+          0.2,
+          0.2
+        ]
+      },
+      "from": [
+        "Selector"
+      ]
+    },
+    {
+      "agent": "Reporter",
+      "detail": {
+        "mrr": 0.95,
+        "top1": 0.9,
+        "n": 10
+      },
+      "from": [
+        "Gatekeeper"
+      ]
+    }
+  ]
+}
